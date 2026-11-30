@@ -1,25 +1,19 @@
+#include "caelestis.hpp"
 #include <cstdlib>
 #include <raylib.h>
+#include <string>
+
+constexpr const int SCREEN_WIDTH = 800;
+constexpr const int SCREEN_HEIGHT = 450;
+constexpr const std::string SCREEN_TITLE = "caelestis";
 
 int main()
 {
-    const int screenWidth = 800;
-    const int screenHeight = 450;
-    InitWindow(screenWidth, screenHeight,
-               "raylib [core] example - basic window");
-    SetTargetFPS(60);
+    Caelestis caelestis(SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_TITLE);
 
-    while (!WindowShouldClose())
-    {
-        BeginDrawing();
-        ClearBackground(RAYWHITE);
-
-        DrawText("Congrats! You created your first window!", 190, 200, 20,
-                 LIGHTGRAY);
-
-        EndDrawing();
-    }
-    CloseWindow();
+    caelestis.Init();
+    caelestis.Update();
+    caelestis.Quit();
 
     return EXIT_SUCCESS;
 }
