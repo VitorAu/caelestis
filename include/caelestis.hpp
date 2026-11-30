@@ -1,7 +1,10 @@
 #ifndef CAELESTIS_HPP
 #define CAELESTIS_HPP
 
+#include "scene.hpp"
 #include <string>
+#include <unordered_map>
+#include <memory>
 
 class Caelestis
 {
@@ -11,6 +14,8 @@ class Caelestis
     const std::string m_screenTitle;
 
     bool m_isRunning = false;
+
+    std::unordered_map<std::string, std::shared_ptr<Scene>> m_scenes;
 
   public:
     Caelestis(const int screenWidth, const int screenHeight,

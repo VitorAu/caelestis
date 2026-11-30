@@ -10,15 +10,20 @@
 //   TILE
 // };
 
+class EntityManager;
+
 class Entity
 {
+    friend class EntityManager;
+
   private:
     const size_t m_id;
     const std::string m_tag;
     bool isActive = true;
 
-  public:
     Entity(const size_t id, const std::string tag);
+
+  public:
     ~Entity();
 
     const size_t Id() const;

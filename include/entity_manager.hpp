@@ -10,8 +10,12 @@ using EntityPtr = std::shared_ptr<Entity>;
 using EntityVec = std::vector<EntityPtr>;
 using EntityMap = std::unordered_map<std::string, EntityVec>;
 
+class Scene;
+
 class EntityManager
 {
+    friend class Scene;
+
   private:
     EntityVec m_entities;
     EntityVec m_entitiesToAdd;
@@ -19,16 +23,16 @@ class EntityManager
 
     size_t m_totalEntities = 0;
 
-  public:
-    EntityManager();
-    ~EntityManager();
-
     EntityPtr AddEntity(const std::string &tag);
     EntityVec GetEntities();
     EntityVec GetEntities(const std::string &tag);
 
     void Update();
     void Delete();
+
+  public:
+    EntityManager();
+    ~EntityManager();
 };
 
 #endif // ENTITY_MANAGER_HPP

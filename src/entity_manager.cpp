@@ -1,11 +1,17 @@
 #include "entity_manager.hpp"
+#include "entity.hpp"
+#include <memory>
 
 EntityManager::EntityManager() = default;
 EntityManager::~EntityManager() = default;
 
 EntityPtr EntityManager::AddEntity(const std::string &tag)
 {
-    auto e = std::make_shared<Entity>(this->m_totalEntities, tag);
+    // auto e = std::make_shared<Entity>(this->m_totalEntities, tag); // não
+    // podemos usar o make_shared pois o construtor está privado (mesmo que
+    // esteja sendo utilizado o friend class)
+
+    auto e = std::shared_ptr<Entity>(new Entity(this->m_totalEntities, tag));
     this->m_entitiesToAdd.emplace_back(e);
     this->m_totalEntities++;
 
