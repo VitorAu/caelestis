@@ -2,9 +2,12 @@
 #define CAELESTIS_HPP
 
 #include "scene.hpp"
+#include <memory>
 #include <string>
 #include <unordered_map>
-#include <memory>
+
+using ScenePtr = std::shared_ptr<Scene>;
+using SceneMap = std::unordered_map<std::string, ScenePtr>;
 
 class Caelestis
 {
@@ -25,6 +28,8 @@ class Caelestis
     void Init();
     void Update();
     void Quit();
+
+    ScenePtr AddScene();
 };
 
 #endif // CAELESTIS_HPP
