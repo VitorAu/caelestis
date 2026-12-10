@@ -21,15 +21,12 @@ class Caelestis
     std::unordered_map<std::string, std::shared_ptr<Scene>> m_scenes;
 
   public:
-    Caelestis(const int screenWidth, const int screenHeight,
-              const std::string screenTitle);
+    Caelestis(const int screenWidth, const int screenHeight, const std::string screenTitle);
     ~Caelestis();
 
     void Init();
     void Update();
     void Quit();
-
-    ScenePtr AddScene();
 };
 
 #endif // CAELESTIS_HPP

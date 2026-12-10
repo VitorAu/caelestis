@@ -10,7 +10,7 @@
 //   TILE
 // };
 
-class EntityManager;
+class Scene;
 
 class Entity
 {

@@ -1,6 +1,5 @@
 #include "entity_manager.hpp"
 #include "entity.hpp"
-#include <memory>
 
 EntityManager::EntityManager() = default;
 EntityManager::~EntityManager() = default;
@@ -20,7 +19,8 @@ EntityPtr EntityManager::AddEntity(const std::string &tag)
 
 EntityVec EntityManager::GetEntities()
 {
-    return this->m_entities;
+    auto it = this->m_entities;
+    return it;
 }
 
 EntityVec EntityManager::GetEntities(const std::string &tag)
@@ -45,5 +45,5 @@ void EntityManager::Delete()
 {
     auto inactive = [](const EntityPtr &e) { return !e->IsActive(); };
     std::erase_if(this->m_entities, inactive);
-    for (auto &e : this->m_entitiesMap) { std::erase_if(e.second, inactive); }
+    for (auto &e : this->m_entitiesMap) std::erase_if(e.second, inactive);
 }

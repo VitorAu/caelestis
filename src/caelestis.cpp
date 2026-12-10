@@ -5,10 +5,8 @@
 
 EntityManager manager;
 
-Caelestis::Caelestis(const int screenWidth, const int screenHeight,
-                     const std::string screenTitle)
-    : m_screenWidth(screenWidth), m_screenHeight(screenHeight),
-      m_screenTitle(screenTitle) {};
+Caelestis::Caelestis(const int screenWidth, const int screenHeight, const std::string screenTitle)
+    : m_screenWidth(screenWidth), m_screenHeight(screenHeight), m_screenTitle(screenTitle) {};
 Caelestis::~Caelestis() = default;
 
 void Caelestis::Init()
@@ -20,9 +18,9 @@ void Caelestis::Init()
         this->m_isRunning = true;
     }
 
-    manager.AddEntity("player");
-    manager.AddEntity("enemy");
-    manager.AddEntity("enemy");
+    this->m_scenes.emplace("menu", std::make_shared<Scene>());
+    this->m_scenes.emplace("caelestis_classic_1", std::make_shared<Scene>());
+    this->m_scenes.emplace("caelestis_classic_2", std::make_shared<Scene>());
 }
 
 void Caelestis::Update()
@@ -33,22 +31,8 @@ void Caelestis::Update()
         if (WindowShouldClose()) this->m_isRunning = false;
         BeginDrawing();
         ClearBackground(RAYWHITE);
-        manager.Update();
 
-        int aux = 200;
-        std::string auxP =
-            "player - id: " +
-            std::to_string(manager.GetEntities("player")[0]->Id());
-        DrawText(auxP.c_str(), 190, 200, 20, LIGHTGRAY);
-        for (auto e : manager.GetEntities("enemy"))
-        {
-            std::string auxE = "enemy - id: " + std::to_string(e->Id());
-            DrawText(auxE.c_str(), 420, aux, 20, LIGHTGRAY);
-
-            aux += 25;
-        }
-
-        if (IsKeyPressed(KEY_SPACE) && manager.GetEntities("enemy").size() >= 1) manager.GetEntities()[1]->Deactivate();
+        for (auto &it : this->m_scenes) it.second->Update();
 
         EndDrawing();
     }
