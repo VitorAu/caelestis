@@ -1,5 +1,5 @@
-#ifndef RIGID_BODY_HPP
-#define RIGID_BODY_HPP
+#ifndef RIGID_BODY_COMPONENT_HPP
+#define RIGID_BODY_COMPONENT_HPP
 
 #include "raylib.h"
 

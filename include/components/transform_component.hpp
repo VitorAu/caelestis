@@ -1,5 +1,5 @@
-#ifndef TRANSFORM_HPP
-#define TRANSFORM_HPP
+#ifndef TRANSFORM_COMPONENT_HPP
+#define TRANSFORM_COMPONENT_HPP
 
 #include "raylib.h"
 

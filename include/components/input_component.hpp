@@ -1,5 +1,5 @@
-#ifndef INPUT_HPP
-#define INPUT_HPP
+#ifndef INPUT_COMPONENT_HPP
+#define INPUT_COMPONENT_HPP
 
 struct CInput
 {

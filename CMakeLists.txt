@@ -13,6 +13,9 @@ target_sources(caelestis PRIVATE
   src/caelestis.cpp
   src/entity.cpp
   src/entity_manager.cpp
+  src/scene.cpp
+
+  src/systems/render.cpp
 )
 target_include_directories(caelestis PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/include

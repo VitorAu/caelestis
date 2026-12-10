@@ -17,10 +17,11 @@ void Caelestis::Init()
         SetTargetFPS(60);
         this->m_isRunning = true;
     }
-
-    this->m_scenes.emplace("menu", std::make_shared<Scene>());
-    this->m_scenes.emplace("caelestis_classic_1", std::make_shared<Scene>());
-    this->m_scenes.emplace("caelestis_classic_2", std::make_shared<Scene>());
+    
+    // change this later to use the derived class from scene
+    // this->m_scenes.emplace("menu", std::make_shared<Scene>());
+    // this->m_scenes.emplace("caelestis_classic_1", std::make_shared<Scene>());
+    // this->m_scenes.emplace("caelestis_classic_2", std::make_shared<Scene>());
 }
 
 void Caelestis::Update()

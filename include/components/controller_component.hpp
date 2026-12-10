@@ -1,5 +1,5 @@
-#ifndef CONTROLLER_HPP
-#define CONTROLLER_HPP
+#ifndef CONTROLLER_COMPONENT_HPP
+#define CONTROLLER_COMPONENT_HPP
 
 #include "raylib.h"
 

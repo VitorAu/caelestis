@@ -1,5 +1,5 @@
-#ifndef RENDER_HPP
-#define RENDER_HPP
+#ifndef RENDER_COMPONENT_HPP
+#define RENDER_COMPONENT_HPP
 
 #include "raylib.h"
 
